@@ -203,19 +203,23 @@ resource "azurerm_api_management_diagnostic" "applicationinsights" {
   verbosity                 = var.apim_diagnostic_settings.verbosity
 
   frontend_request {
-    body_bytes = var.apim_diagnostic_settings.frontend_request_body_bytes
+    body_bytes     = var.apim_diagnostic_settings.frontend_request_body_bytes
+    headers_to_log = var.apim_diagnostic_settings.frontend_request_headers_to_log
   }
 
   frontend_response {
-    body_bytes = var.apim_diagnostic_settings.frontend_response_body_bytes
+    body_bytes     = var.apim_diagnostic_settings.frontend_response_body_bytes
+    headers_to_log = var.apim_diagnostic_settings.frontend_response_headers_to_log
   }
 
   backend_request {
-    body_bytes = var.apim_diagnostic_settings.backend_request_body_bytes
+    body_bytes     = var.apim_diagnostic_settings.backend_request_body_bytes
+    headers_to_log = var.apim_diagnostic_settings.backend_request_headers_to_log
   }
 
   backend_response {
-    body_bytes = var.apim_diagnostic_settings.backend_response_body_bytes
+    body_bytes     = var.apim_diagnostic_settings.backend_response_body_bytes
+    headers_to_log = var.apim_diagnostic_settings.backend_response_headers_to_log
   }
 }
 
